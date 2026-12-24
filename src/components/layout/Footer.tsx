@@ -25,18 +25,18 @@ export function Footer() {
             <p className="flex items-center gap-2 text-sm text-muted">
               <MapPin size={16} aria-hidden className="text-gold" /> {site.location}
             </p>
-            <ul className="flex flex-wrap gap-x-3 gap-y-2 text-sm">
+            <ul className="flex flex-wrap gap-x-4 text-sm">
               {channels.map(({ label, href }) => href && (
-                <li key={label}><a href={href} className="inline-flex items-center gap-1 hover:text-gold">{label}<ArrowUpRight size={12} aria-hidden /></a></li>
+                <li key={label}><a href={href} className="inline-flex min-h-11 items-center gap-1 hover:text-gold">{label}<ArrowUpRight size={12} aria-hidden /></a></li>
               ))}
               {!channels.some(({ href }) => href) && <li className="text-muted">Redes oficiales pendientes de confirmar.</li>}
             </ul>
           </div>
           <nav aria-label="Enlaces del pie de página">
             <h2 className="mb-3 font-sans text-xs tracking-wider text-gold">Navegación</h2>
-            <ul className="grid gap-2 text-sm">
+            <ul className="grid text-sm">
               {[...navigation, contactLink, signupLink].map(({ label, href }) => (
-                <li key={href}><Link href={href} className="hover:text-gold">{label}</Link></li>
+                <li key={href}><Link href={href} className="inline-flex min-h-11 items-center hover:text-gold">{label}</Link></li>
               ))}
             </ul>
           </nav>
@@ -47,7 +47,7 @@ export function Footer() {
                 {entries.map(({ title, href }) => (
                   <li key={title}>
                     {href
-                      ? <a href={href.startsWith("https://") ? href : assetPath(href as `/${string}`)} className="hover:text-gold">{title}</a>
+                      ? <a href={href.startsWith("/") ? assetPath(href as `/${string}`) : href} className="inline-flex min-h-11 items-center hover:text-gold">{title}</a>
                       : <span className="text-muted">{title}</span>}
                   </li>
                 ))}

@@ -6,8 +6,8 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { contactLink, navigation, signupLink, trayectoria } from "@/content/navegacion";
 
-const navLinkClass = "block px-3 py-2 font-bold transition-colors hover:text-gold aria-[current=page]:text-gold lg:px-0";
-const signupClass = "inline-flex justify-center bg-gold px-4 py-2.5 text-sm font-bold text-navy transition-colors hover:bg-[#edc74b]";
+const navLinkClass = "flex min-h-11 items-center px-3 py-2 font-bold transition-colors hover:text-gold aria-[current=page]:text-gold lg:px-0";
+const signupClass = "inline-flex min-h-11 items-center justify-center bg-gold px-4 py-2.5 text-sm font-bold text-navy transition-colors hover:bg-[#edc74b]";
 
 function normalize(path: string) {
   return path.replace(/\/$/, "") || "/";
@@ -80,12 +80,13 @@ export function Navbar() {
           <button
             ref={trackButton}
             type="button"
-            className={`${navLinkClass} flex w-full items-center justify-between gap-1 lg:w-auto ${pathname.startsWith("/trayectoria/") ? "text-gold" : ""}`}
+            className={`${navLinkClass} w-full justify-between gap-1 lg:w-auto ${pathname.startsWith("/trayectoria/") ? "text-gold" : ""}`}
             aria-expanded={trackOpen}
             aria-controls="trayectoria-links"
             onClick={() => setTrackOpen(!trackOpen)}
           >
             Trayectoria
+            {pathname.startsWith("/trayectoria/") && !trackOpen && <span className="sr-only"> (sección actual)</span>}
             <ChevronDown size={14} aria-hidden className={`transition-transform ${trackOpen ? "rotate-180" : ""}`} />
           </button>
           <div
