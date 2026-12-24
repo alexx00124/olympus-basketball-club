@@ -7,7 +7,7 @@ import { useEffect, useRef, useState } from "react";
 import { contactLink, navigation, signupLink, trayectoria } from "@/content/navegacion";
 
 const navLinkClass = "flex min-h-11 items-center px-3 py-2 font-bold transition-colors hover:text-gold aria-[current=page]:text-gold lg:px-0";
-const signupClass = "inline-flex min-h-11 items-center justify-center bg-gold px-4 py-2.5 text-sm font-bold text-navy transition-colors hover:bg-[#edc74b]";
+const signupClass = "min-h-11 items-center justify-center bg-gold px-4 py-2.5 text-sm font-bold text-navy transition-colors hover:bg-[#edc74b]";
 
 function normalize(path: string) {
   return path.replace(/\/$/, "") || "/";
@@ -107,7 +107,7 @@ export function Navbar() {
           </div>
         </div>
         <Link href={contactLink.href} aria-current={current(contactLink.href)} onClick={closeMenus} className={navLinkClass}>{contactLink.label}</Link>
-        <Link href={signupLink.href} onClick={closeMenus} className={`${signupClass} mt-2 lg:hidden`}>{signupLink.label}</Link>
+        <Link href={signupLink.href} onClick={closeMenus} className={`${signupClass} mt-2 flex lg:hidden`}>{signupLink.label}</Link>
       </nav>
       <Link href={signupLink.href} onClick={closeMenus} className={`${signupClass} hidden lg:inline-flex`}>{signupLink.label}</Link>
     </div>
